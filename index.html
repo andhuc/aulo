@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auralis lore</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M34 3C50 4 62 17 61 33S48 62 31 61 3 49 3 32 18 2 34 3Z' fill='%232a0507' stroke='%23c1121f' stroke-width='4'/%3E%3Cpath d='M17 48 32 14 47 48H39L32 31 25 48Z' fill='%23f2ecec'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;overflow-x:hidden;color:#f2ecec;font:500 17px/1.75 Quicksand,system-ui,sans-serif;padding:clamp(16px,4vw,48px);background:radial-gradient(ellipse at top,#2a0507,#000 60%) #000 fixed}
+header{color:#fff;text-align:center;margin-bottom:24px}
+h1{font-size:clamp(2.6rem,9vw,5rem);line-height:1.1;rotate:-3deg;text-shadow:4px 4px 0 #c1121f}
+input,button{font:inherit;color:inherit;border:0;border-radius:99px;background:#181214;cursor:pointer;padding:8px 20px}
+#search{color:#f2ecec;border:1px solid #c1121f;margin-top:16px;width:min(360px,100%);box-shadow:0 0 24px #c1121f33;cursor:text}
+:focus-visible{outline:3px solid #ff4d5a;outline-offset:4px}
+#tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:800px;margin:14px auto 0}
+#tags button{font-size:.9rem;padding:2px 14px;border:1px solid #8d0f18}
+#tags button[aria-pressed=true]{background:#c1121f;border-color:#ff2b3a;color:#fff}
+#msg{color:#fff;text-align:center}
+#grid{position:relative;max-width:1150px;margin:auto}
+.card{position:absolute;padding:0;overflow:hidden;aspect-ratio:1;border:3px solid #8d0f18;box-shadow:0 16px 36px #000,0 0 22px #c1121f40;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;opacity:0;scale:.4;transition:opacity .6s,scale .8s cubic-bezier(.3,1.7,.5,1),rotate .4s;animation:float var(--t) ease-in-out var(--d) infinite alternate,morph calc(var(--t)*2) ease-in-out var(--d) infinite alternate}
+.card.in{opacity:1;scale:1;rotate:var(--r)}
+.card.in:hover,.card.in:focus-visible{scale:1.12;rotate:0deg;z-index:2;animation-play-state:paused}
+.card.in:hover,.card.in:focus-visible{border-color:#ff2b3a}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card span{position:absolute;inset:auto 0 0;padding:36px 16% 10%;color:#fff;font-weight:700;line-height:1.25;background:linear-gradient(transparent,#000e)}
+@keyframes float{from{translate:-4px -10px}to{translate:5px 12px}}
+@keyframes morph{50%{border-radius:42% 58% 40% 60%/58% 42% 58% 42%}to{border-radius:52% 48% 64% 36%/40% 52% 48% 60%}}
+dialog{width:min(1400px,96vw);max-width:96vw;max-height:95vh;margin:auto;padding:0;border:0;border-radius:44px;overflow:auto;color:inherit;background:#0d0a0b;border:1px solid #8d0f18;box-shadow:0 30px 80px #c1121f33}
+dialog::backdrop{background:#000c;backdrop-filter:blur(14px)}
+.detail{display:grid;grid-template-columns:1.4fr 1fr}
+.stage{min-width:0;padding:18px;background:#000}
+#main{width:100%;height:74vh;object-fit:contain;border-radius:28px;transition:opacity .25s}
+#thumbs{display:flex;justify-content:safe center;gap:10px;overflow-x:auto;padding:8px}
+#thumbs button{flex:none;width:62px;height:62px;padding:0;overflow:hidden;opacity:.5}
+#thumbs button[aria-current=true]{opacity:1;box-shadow:inset 0 0 0 3px #ff2b3a}
+#thumbs button[aria-current=true] img{padding:3px;border-radius:99px}
+#thumbs img{width:100%;height:100%;object-fit:cover}
+article{padding:32px}
+article h2{clear:both;color:#ff4d5a;line-height:1.3;margin-bottom:12px}
+#text{white-space:pre-line}
+.ref{color:#ff4d5a;font-weight:700;text-underline-offset:3px}
+.ref:hover{color:#fff}
+#close{float:right;background:#8d0f18;color:#fff}
+@media(max-width:720px){.detail{grid-template-columns:1fr}#main{height:52vh}.card span{font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){.card{animation:none;transition:opacity .3s}}
+</style>
+</head>
+<body>
+<header>
+  <!-- <h1>Lore Gallery</h1> -->
+  <input id="search" type="search" placeholder="Search" aria-label="Search">
+  <div id="tags" role="group" aria-label="Filter by tag"></div>
+</header>
+<p id="msg">Loading lore…</p>
+<input id="file" type="file" accept=".json" hidden aria-label="Choose lore.json">
+<main id="grid"></main>
+
+<dialog id="box" aria-labelledby="name">
+  <div class="detail">
+    <div class="stage"><img id="main" alt=""><div id="thumbs"></div></div>
+    <article><button id="close">X</button><h2 id="name"></h2><p id="text"></p></article>
+  </div>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const grid = $('grid'), box = $('box'), main = $('main');
+let images = [], index = 0, opener, lore = [];
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}));
+
+function render(data) {
+  grid.replaceChildren();
+  data.forEach((item, i) => {
+    const card = document.createElement('button');
+    card.className = 'card';
+    // 0 = shortest lore, 1 = longest; all equal lengths give a middle size
+    card.dataset.size = longest > shortest ? ((item.lore || '').length - shortest) / (longest - shortest) : .5;
+    card.style.setProperty('--r', (Math.random() * 14 - 7).toFixed(1) + 'deg');
+    card.style.setProperty('--t', (3 + Math.random() * 3).toFixed(1) + 's');
+    card.style.setProperty('--d', (-Math.random() * 5).toFixed(1) + 's');
+    const img = new Image();
+    img.loading = 'lazy';
+    img.src = item.images?.[0] || '';
+    img.alt = '';
+    const label = document.createElement('span');
+    label.textContent = item.title || 'Untitled';
+    card.append(img, label);
+    card.onclick = () => open(item, card);
+    grid.append(card);
+    io.observe(card);
+  });
+  layout();
+  $('msg').textContent = data.length ? '' : 'Not found';
+}
+
+// biggest bubbles go in the middle, smaller ones spiral outwards around them
+function layout() {
+  const W = grid.clientWidth, small = W < 600 ? W * .32 : 140, big = W < 600 ? W * .62 : 340, placed = [];
+  const bySize = [...grid.children].sort((a, b) => b.dataset.size - a.dataset.size);
+  let last = 0;
+  for (const card of bySize) {
+    const w = small + Number(card.dataset.size) * (big - small), start = Math.random() * Math.PI * 2;
+    let spot;
+    // bubbles only get smaller, so there is no need to search far inside the last one
+    for (let r = Math.max(0, last - big); !spot; r += 12) {
+      last = r;
+      const steps = Math.max(1, Math.ceil(r / 3));
+      for (let k = 0; k < steps && !spot; k++) {
+        const angle = start + k / steps * Math.PI * 2;
+        const cx = W / 2 + r * Math.cos(angle), cy = r * Math.sin(angle) * .75;
+        if (cx < w / 2 || cx > W - w / 2) continue;
+        if (placed.every(p => Math.hypot(cx - p.cx, cy - p.cy) >= (w + p.w) / 2 + 8)) spot = { card, cx, cy, w };
+      }
+    }
+    placed.push(spot);
+  }
+  const top = Math.min(...placed.map(p => p.cy - p.w / 2)), bottom = Math.max(...placed.map(p => p.cy + p.w / 2));
+  for (const { card, cx, cy, w } of placed) {
+    Object.assign(card.style, { width: w + 'px', left: cx - w / 2 + 'px', top: cy - w / 2 - top + 16 + 'px' });
+  }
+  grid.style.height = (placed.length ? bottom - top + 56 : 0) + 'px';
+}
+let lastWidth = innerWidth;
+addEventListener('resize', () => {
+  if (innerWidth !== lastWidth) { lastWidth = innerWidth; layout(); }
+});
+
+const norm = s => (s || '').normalize('NFC');
+const key = s => norm(s).trim().toLowerCase();
+
+// write the lore, turning other entries' titles into links
+
+function writeLore(item) {
+  const byTitle = new Map(lore.filter(d => key(d.title)).map(d => [key(d.title), d]));
+  const text = norm(item.lore);
+
+  if (!byTitle.size) {
+    $('text').replaceChildren(text);
+    return;
+  }
+
+  const titles = [...byTitle.keys()]
+    .sort((a, b) => b.length - a.length)
+    .map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+
+  const re = new RegExp(
+    `(?<![\\p{L}\\p{M}\\p{N}_])(${titles.join('|')})(?![\\p{L}\\p{M}\\p{N}_])`,
+    'giu'
+  );
+
+  // Split bold markers first
+  const boldParts = text.split(/(\*\*.*?\*\*)/g);
+  const nodes = [];
+
+  boldParts.forEach(part => {
+    const isBold = part.startsWith('**') && part.endsWith('**');
+
+    const content = isBold ? part.slice(2, -2) : part;
+    const strong = isBold ? document.createElement('strong') : null;
+
+    const targetNode = isBold ? strong : document.createDocumentFragment();
+
+    content.split(re).forEach((word, i) => {
+      const target = i % 2 && byTitle.get(key(word));
+
+      if (!target || key(target.title) === key(item.title)) {
+        targetNode.appendChild(document.createTextNode(word));
+        return;
+      }
+
+      const a = document.createElement('a');
+      a.className = 'ref';
+      a.href = '#';
+      a.textContent = word;
+
+      a.onclick = e => {
+        e.preventDefault();
+        fill(target);
+        box.scrollTop = 0;
+        $('close').focus({ preventScroll: true });
+      };
+
+      targetNode.appendChild(a);
+    });
+
+    nodes.push(isBold ? strong : targetNode);
+  });
+
+  $('text').replaceChildren(...nodes);
+}
+
+
+// put one entry into the dialog
+function fill(item) {
+  const all = item.images || [];
+  // first image is the thumbnail; the rest are detail images
+  // images = all.length > 1 ? all.slice(1) : all;
+  images = all;
+  $('name').textContent = item.title || 'Untitled';
+  writeLore(item);
+  main.alt = item.title || '';
+  $('thumbs').replaceChildren(...(images.length > 1 ? images : []).map((src, i) => {
+    const b = document.createElement('button'), im = new Image();
+    im.src = src; im.alt = 'Image ' + (i + 1);
+    b.append(im);
+    b.onclick = () => show(i);
+    return b;
+  }));
+  show(0);
+}
+
+function open(item, card) {
+  opener = card;
+  fill(item);
+  box.showModal();
+  // grow out of the clicked card
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const a = card.getBoundingClientRect(), b = box.getBoundingClientRect();
+    const x = a.left + a.width / 2 - (b.left + b.width / 2);
+    const y = a.top + a.height / 2 - (b.top + b.height / 2);
+    box.animate([
+      { transform: `translate(${x}px,${y}px) scale(${a.width / b.width})`, opacity: 0 },
+      { transform: 'none', opacity: 1 }
+    ], { duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+}
+
+function show(i) {
+  index = (i + images.length) % images.length || 0;
+  main.style.opacity = 0;
+  setTimeout(() => {
+    main.onload = main.onerror = () => main.style.opacity = 1;
+    main.src = images[index] || '';
+  }, 180);
+  [...$('thumbs').children].forEach((b, n) => b.setAttribute('aria-current', n === index));
+}
+
+function close() {
+  const anim = box.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(.96)' }], 200);
+  anim.onfinish = () => { box.close(); opener?.focus(); };
+}
+
+$('close').onclick = close;
+box.addEventListener('cancel', e => { e.preventDefault(); close(); });
+box.onclick = e => { if (e.target === box) close(); };
+box.onkeydown = e => {
+  if (e.key === 'ArrowRight') show(index + 1);
+  if (e.key === 'ArrowLeft') show(index - 1);
+};
+
+let shortest = 0, longest = 0;
+function start(data) {
+  lore = data;
+  const lengths = data.map(d => (d.lore || '').length);
+  shortest = Math.min(...lengths);
+  longest = Math.max(...lengths);
+  // shuffle so the order changes on every visit
+  data = [...data];
+  for (let i = data.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [data[i], data[j]] = [data[j], data[i]];
+  }
+  render(data);
+  // search looks at title and lore; tag buttons filter by tag
+  const picked = new Set(), tagsOf = d => [d.tag || []].flat();
+  const filter = () => {
+    const q = $('search').value.toLowerCase();
+    render(data.filter(d =>
+      `${d.title} ${d.lore}`.toLowerCase().includes(q) &&
+      (!picked.size || tagsOf(d).some(t => picked.has(t)))));
+  };
+  $('tags').replaceChildren(...[...new Set(data.flatMap(tagsOf))].sort((a, b) => String(a).localeCompare(b)).map(tag => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = tag;
+    b.setAttribute('aria-pressed', false);
+    b.onclick = () => {
+      if (picked.has(tag)) {
+        picked.delete(tag);
+      } else {
+        picked.clear();
+        picked.add(tag);
+      }
+
+      [...$('tags').children].forEach(btn => {
+        btn.setAttribute(
+          'aria-pressed',
+          picked.has(btn.textContent)
+        );
+      });
+
+      filter();
+    };
+    return b;
+  }));
+  $('search').oninput = filter;
+  if ($('search').value) filter();
+}
+
+fetch('lore.json')
+  .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+  .then(start)
+  .catch(() => {
+    $('msg').textContent = 'Couldn’t load';
+    $('file').hidden = false;
+  });
+
+$('file').onchange = async e => {
+  try {
+    start(JSON.parse(await e.target.files[0].text()));
+    $('file').hidden = true;
+  } catch {
+    $('msg').textContent = 'That file isn’t valid lore JSON. Fix it and choose it again.';
+  }
+};
+</script>
+</body>
+</html>
