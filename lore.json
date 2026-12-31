@@ -4,7 +4,7 @@
     "lore": "Gồm 2 God tối cao, họ có thể tạo ra các **God** cấp thấp hơn:\n - The Creator God\n - The Cycle God",
     "tag": [ "Faction" ],
     "images": [
-      "/image/highergod.png"
+      "image/highergod.png"
     ]
   },
   {
@@ -12,7 +12,7 @@
     "lore": "Tạo ra thế giới",
     "tag": [ "NPC" ],
     "images": [
-      "/image/god2.png"
+      "image/god2.png"
     ]
   },
   {
@@ -20,7 +20,7 @@
     "lore": "Vận hành thế giới theo vòng lặp phát triển - suy tàn",
     "tag": [ "NPC" ],
     "images": [
-      "/image/god1.png"
+      "image/god1.png"
     ]
   },
   {
@@ -28,7 +28,7 @@
     "lore": "Trong 30 năm cai trị của vua The Crown, trung tâm vương quốc không đói khát, không bệnh tật, bình minh không bao giờ tắt, người chết có thể sống lại...\n\nTất cả nhờ vào Continuance Network",
     "tag": [ "Location" ],
     "images": [
-      "/image/castle.png"
+      "image/castle.png"
     ]
   },
   {
@@ -36,7 +36,7 @@
     "lore": "Là hệ thống dựng lại người chết với ký ức được đồng bộ gần nhất, những ký ức chưa được đồng bộ sẽ mất đi. Ký ức mỗi công dân sẽ được lưu trong một thiết bị gọi là Core\nĐây là một thiết kế của nhà khoa học The Institute và được tạo ra từ The Dawn Engine được xây dựng bởi tộc người lùn Forgeborn\n\nTộc người lùn Forgeborn đã được nhà vua cứu khỏi xóa sổ, họ chính là người đã xây nên Kinh thành Auralis",
     "tag": [ "Power" ],
     "images": [
-      "/image/cn.png"
+      "image/cn.png"
     ]
   },
   {
@@ -44,7 +44,7 @@
     "lore": "Đây là các vùng nằm ngoài kinh thành\nPhần xác của các **God** bị hóa đá tạo nên từng vùng, mỗi vùng có một Heart là nguồn năng lượng chính của vùng.\nPhần hồn của các **God** nhập vào một sinh vật gọi là Guardian\n\nBao gồm các vùng:\n - Earth land\n - Wind land\n - Water land\n - Fire land",
     "tag": [ "Location" ],
     "images": [
-      "/image/land.png"
+      "image/land.png"
     ]
   },
   {
@@ -52,7 +52,7 @@
     "lore": "là một trong số các vùng ven, nơi này là xác hóa đá của **Earth God**\nĐây là nơi tập trung các khu mỏ khai thác khoáng sản",
     "tag": [ "Location" ],
     "images": [
-      "/image/earthland.png"
+      "image/earthland.png"
     ]
   },
   {
@@ -60,8 +60,8 @@
     "lore": "Cỗ máy này hút năng lượng từ Heart được TAC xây dựng trên các vùng ven để nuôi Continuance Network\nViệc hút năng lượng khiến Guardian trở nên điên loạn khiến TAC phải xích lại\nNgoài ra việc khai thác khiến các vùng bạc màu dần: đất đá sụt lún, nước khô cạn, lửa tối màu, gió yếu đi. Hiện tượng này được gọi là The Tide\n\nNăng lượng qua Engine bị tinh luyện mất màu nguyên tố nên kinh thành chỉ có màu vàng trắng",
     "tag": [ "Power" ],
     "images": [
-      "/image/engine1.png",
-      "/image/engine2.png"
+      "image/engine1.png",
+      "image/engine2.png"
     ]
   },
   {
@@ -69,7 +69,7 @@
     "lore": "là hiện tượng do The Dawn Engine hút (**Drain**) rồi phải dừng để tinh luyện và năng lượng còn sót dội ngược về vùng ven (**Surge**)\n\n**Drain**: màu nguyên tố nhạt đi, giàn khai thác hoạt động mạnh phá sẽ thưởng lớn\n**Surge**: màu nguyên tố bùng lên, sinh vật Wild hung hãn hơn, vùng nguyên tố mở ra\n**Grand Drain**: ở cuối chương, Engine hút mạnh nhất, Guardian trở nên điên loạn. Player phá xích cho Guardian, màu nguyên tố trở lại",
     "tag": [ "Environment" ],
     "images": [
-      "/image/load.png"
+      "image/load.png"
     ]
   },
   {
@@ -77,7 +77,7 @@
     "lore": "Là nhà khoa học lỗi lạc của vương quốc, ông nhận ra và muốn dừng khai thác để tìm cách hạn chế The Tide, nhưng nhà vua không cho phép giảm việc khai thác",
     "tag": [ "NPC" ],
     "images": [
-      "/image/doctor.png"
+      "image/doctor.png"
     ]
   },
   {
@@ -85,7 +85,7 @@
     "lore": "Nhà vua mất nhiều thập kỷ để xây nên một vương quốc thịnh vượng và ông muồn thời kỳ hoàng kim tồn tại mãi mãi\nĐó là lý do mà ông tạo ra Continuance Network và không cho phép việc dừng khai thác từ các vùng ven",
     "tag": [ "NPC" ],
     "images": [
-      "/image/king.png"
+      "image/king.png"
     ]
   },
   {
@@ -93,7 +93,7 @@
     "lore": "Là người ở lực lượng binh lính của TAC\nLà con gái của The Institute, cô được cha làm cho một Adaptive Core có thể giữ lại được ký ức sau khi hồi sinh\n\nTrong một lần cô bị ngã rơi xuống vực ở Earth Land và chết, đúng lúc đó Heart bùng nổ, Adaptive Core hoà vào Heart, sinh ra Rogue Node (?)\nRogue Node một nút hồi sinh nằm ngoài sự kiểm soát của Continuance Network. Nơi sinh ra nó nay là The Hollow - căn cứ mới của cô\n\nThe Institute biết sự thay đổi của Adaptive Core và Rogue Node sẽ dẫn đến hậu quả xấu cho người sử dụng. Để cứu con gái ông chỉ có một cách là reset Core của cô đồng nghĩa với việc cô sẽ mất toàn bộ ký ức. Nhưng có điều gì đó mà ông vẫn chần chừ chưa thực hiện.\n\nNgày bé cô được cha gửi ở hội pháp sư hoàng gia để học về ma thuật Arcane\nTuy nhiên, cô không hứng thú với phép thuật mà say mê đấu kiếm. Cô lẻn trốn sang học viện kiếm thuật và trở thành nữ kiếm sĩ xuất sắc nhất Auralis\nVới tài năng của mình sau đó cô đã trở thành chỉ huy cấp cao trong hàng ngũ của TAC",
     "tag": [ "Hero" ],
     "images": [
-      "/image/lyliad.png"
+      "image/lyliad.png"
     ]
   },
   {
@@ -101,7 +101,7 @@
     "lore": "Nhà khoa học chuyên nguyên cứu về phép thuật nguyên tố\nTừng là người đứng đầu hội pháp sư của Auralis - hội pháp sư sử dụng ma thuật nguyên tố Arcane\nSau này khi TAC được thành lập, hội pháp sư giải tán và chuyển thành nhóm nghiên cứu Arctech của TAC\n\nSau này ông bị TAC trục xuất khỏi nhóm vì nghiên cứu về cấm ma thuật The Void - một loại ma thuật cổ bị cấm tại Auralis",
     "tag": [ "Hero" ],
     "images": [
-      "/image/arcef.png"
+      "image/arcef.png"
     ]
   },
   {
@@ -109,7 +109,7 @@
     "lore": "Lyliad có thể nối Core của người khác vào Rogue Node, những người được nối vào có thể thể giữ lại ký ức sau khi hồi sinh\n\nNhững người này tập hợp thành một nhóm tên là The Unbound, họ đến từ nhiều phe và có chung một mục tiêu với Lyliad",
     "tag": [ "Faction" ],
     "images": [
-      "/image/unbound.png"
+      "image/unbound.png"
     ]
   },
 
@@ -118,8 +118,8 @@
     "lore": "TAC - The Aetherion Conclive là tổ chức được lập ra với sự bảo hộ của The Crown nhằm mục đích tạo và sử dụng Arctech phục vụ cho mục đích cá nhân của nhà vua.\n\nNgười đứng đầu TAC là Eusk - một Forgeborn tinh thông và tôn sùng công nghệ",
     "tag": [ "Faction" ],
     "images": [
-      "/image/tac2.png",
-      "/image/tac3.png"
+      "image/tac2.png",
+      "image/tac3.png"
     ]
   },
   {
@@ -127,9 +127,9 @@
     "lore": "Automaton là robot tự hành phục vụ trong chiến đấu, khai thác của TAC - sản phẩm của …",
     "tag": [ "Faction" ],
     "images": [
-      "/image/automaton.png",
-      "/image/automaton1.png",
-      "/image/automaton2.png"
+      "image/automaton.png",
+      "image/automaton1.png",
+      "image/automaton2.png"
     ]
   },
   {
@@ -137,7 +137,7 @@
     "lore": "Spirit Beast là các sinh vật tự nhiên mang trong mình ma thuật Arcane đến từ các Heart nguyên tố.\n\nKhi The Tide diễn ra, chúng trở nên hung hăng hơn, có thể tấn công con người",
     "tag": [ "Faction" ],
     "images": [
-      "/image/spirit.png"
+      "image/spirit.png"
     ]
   },
   {
@@ -145,7 +145,7 @@
     "lore": "là Spirit beast đặc biệt được phần hồn God nhập vào để canh giữ Heart ở mỗi các vùng ven",
     "tag": [ "Faction" ],
     "images": [
-      "/image/guardian.png"
+      "image/guardian.png"
     ]
   },
   {
@@ -153,7 +153,7 @@
     "lore": "Forgeborn là tộc người lùn chuyên về máy móc và công nghệ, tách ra 2 nhánh:\n - Forgemasters ở lại kinh thành phục vụ vua\n - Holdfast muốn ngăn chặn The Tide nên từ chối và rời kinh thành về sống tại các vùng ven",
     "tag": [ "Faction" ],
     "images": [
-      "/image/load.png"
+      "image/load.png"
     ]
   },
   {
@@ -161,7 +161,7 @@
     "lore": "là ma thuật nguyên tố - sức mạnh cốt lõi của các **God**",
     "tag": [ "Power" ],
     "images": [
-      "/image/load.png"
+      "image/load.png"
     ]
   },
   {
@@ -169,7 +169,7 @@
     "lore": "là kết hợp công nghệ tiên tiến của Forgeborn và ma thuật nguyên tố Arcane.\nĐây là công nghệ lõi dùng cho Continuance Network",
     "tag": [ "Power" ],
     "images": [
-      "/image/load.png"
+      "image/load.png"
     ]
   },
   {
@@ -177,7 +177,7 @@
     "lore": "là nguồn ma thuật Arcane khổng lồ ở các vùng ven",
     "tag": [ "Power" ],
     "images": [
-      "/image/load.png"
+      "image/load.png"
     ]
   }
 ]
