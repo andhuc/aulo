@@ -137,7 +137,9 @@
     "lore": "Spirit Beast là các sinh vật tự nhiên mang trong mình ma thuật Arcane đến từ các Heart nguyên tố.\n\nKhi The Tide diễn ra, chúng trở nên hung hăng hơn, có thể tấn công con người",
     "tag": [ "Faction" ],
     "images": [
-      "image/spirit.png"
+      "image/spirit.png",
+      "image/spirit1.png",
+      "image/spirit2.png"
     ]
   },
   {
